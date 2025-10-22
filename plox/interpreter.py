@@ -1,7 +1,7 @@
 import time
 from typing import List, Any
-from .expr import Expr, Assign, Binary, Call, Get, Grouping, Literal, Logical, Set, Super, This, Unary, Variable
-from .stmt import Stmt, Block, Class, Expression, Function, If, Print, Return, Var, While
+from .expr import Expr, Assign, Binary, Call, Get, Grouping, Literal, Logical, Set, Super, This, Unary, Variable, Visitor as ExprVisitor
+from .stmt import Stmt, Block, Class, Expression, Function, If, Print, Return, Var, While, Visitor as StmtVisitor
 from .token_type import TokenType
 from .token_class import Token
 from .environment import Environment
@@ -18,7 +18,7 @@ class Clock(LoxCallable):
     def __str__(self) -> str:
         return "<native fn>"
 
-class Interpreter(Expr.Visitor, Stmt.Visitor):
+class Interpreter(ExprVisitor, StmtVisitor):
     def __init__(self):
         self.globals = Environment()
         self.environment = self.globals

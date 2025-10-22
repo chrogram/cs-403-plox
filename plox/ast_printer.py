@@ -1,7 +1,7 @@
-from .expr import Expr, Assign, Binary, Call, Get, Grouping, Literal, Logical, Set, Super, This, Unary, Variable
-from .stmt import Stmt, Block, Class, Expression, Function, If, Print, Return, Var, While
+from .expr import Expr, Assign, Binary, Call, Get, Grouping, Literal, Logical, Set, Super, This, Unary, Variable, Visitor as ExprVisitor
+from .stmt import Stmt, Block, Class, Expression, Function, If, Print, Return, Var, While, Visitor as StmtVisitor
 
-class AstPrinter(Expr.Visitor, Stmt.Visitor):
+class AstPrinter(ExprVisitor, StmtVisitor):
     def print(self, item):
         return item.accept(self)
 

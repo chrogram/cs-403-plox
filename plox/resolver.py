@@ -1,7 +1,7 @@
 from enum import Enum, auto
 from typing import List, Dict, Union
-from .expr import Expr, Assign, Binary, Call, Get, Grouping, Literal, Logical, Set, Super, This, Unary, Variable
-from .stmt import Stmt, Block, Class, Expression, Function, If, Print, Return, Var, While
+from .expr import Expr, Assign, Binary, Call, Get, Grouping, Literal, Logical, Set, Super, This, Unary, Variable, Visitor as ExprVisitor
+from .stmt import Stmt, Block, Class, Expression, Function, If, Print, Return, Var, While, Visitor as StmtVisitor
 
 # Placeholder for error function
 lox_error_token = None
@@ -17,7 +17,7 @@ class ClassType(Enum):
     CLASS = auto()
     SUBCLASS = auto()
 
-class Resolver(Expr.Visitor, Stmt.Visitor):
+class Resolver(ExprVisitor, StmtVisitor):
     def __init__(self, interpreter):
         self.interpreter = interpreter
         self.scopes: List[Dict[str, bool]] = []
